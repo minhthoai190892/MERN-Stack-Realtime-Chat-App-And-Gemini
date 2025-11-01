@@ -5,6 +5,8 @@ import cors from "cors";
 import { Env } from "./config/env.config";
 import { asyncHandler } from "./middlewares/asyncHandler.middleware";
 import { HTTPSTATUS } from "./config/http.config";
+import { errorHandler } from "./middlewares/errorHander.middleware";
+import connectDatabase from "./config/database.config";
 const app = express();
 app.use(express.json());
 app.use(cookieParser());
@@ -25,7 +27,8 @@ app.get(
     });
   })
 );
-
-app.listen(Env.PORT, () => {
+app.use(errorHandler);
+app.listen(Env.PORT, async () => {
+    await connectDatabase()
   console.log(`Server running on port ${Env.PORT} in ${Env.NODE_ENV} mode `);
 });
